@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>TJKT SMK MODERN | Teknik Jaringan & Telekomunikasi</title>
+
+  <!-- Tailwind CSS + CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Font: Poppins (Modern & clean) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome 6 (Icons modern) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- AOS Animation (Scroll Reveal) -->
+  <link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+  <style>
+    * {
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #0b1120;
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+
+    /* Glassmorphism modern */
+    .glass {
+      background: rgba(15, 25, 45, 0.65);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(6, 182, 212, 0.25);
+      border-radius: 1.5rem;
+      transition: all 0.25s ease;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.03);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(6, 182, 212, 0.2);
+      transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.2s;
+    }
+
+    /* Hover effect premium */
+    .hover-glow:hover {
+      transform: translateY(-8px);
+      border-color: #06b6d4;
+      box-shadow: 0 20px 35px -12px rgba(6, 182, 212, 0.35), 0 0 0 1px rgba(6, 182, 212, 0.3);
+    }
+
+    .hover-scale-img {
+      transition: transform 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+    .hover-scale-img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Hero background dengan overlay modern */
+    .hero-bg {
+      background: linear-gradient(125deg, rgba(2, 12, 27, 0.92), rgba(6, 30, 45, 0.88)), 
+      url('https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=2070&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+
+    /* Efek typing lebih halus */
+    .typing {
+      display: inline-block;
+      border-right: 3px solid #06b6d4;
+      white-space: nowrap;
+      overflow: hidden;
+      width: 0;
+      animation: typing 3.5s steps(32, end) forwards, blinkCursor 0.75s step-end infinite;
+    }
+
+    @keyframes typing {
+      from { width: 0 }
+      to { width: 100% }
+    }
+
+    @keyframes blinkCursor {
+      0%, 100% { border-color: #06b6d4; }
+      50% { border-color: transparent; }
+    }
+
+    /* Sidebar animasi smooth */
+    .sidebar {
+      transition: right 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+
+    /* Navbar blur dan border bawah */
+    .navbar-blur {
+      background: rgba(11, 19, 32, 0.8);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(6, 182, 212, 0.3);
+    }
+
+    /* Footer Modern dengan gradien */
+    .footer-modern {
+      background: linear-gradient(135deg, #071426 0%, #0a142e 100%);
+      border-top: 1px solid rgba(6, 182, 212, 0.5);
+    }
+
+    /* FAQ custom smooth */
+    .faq-item {
+      transition: all 0.2s;
+    }
+    .faq-text {
+      transition: all 0.3s ease;
+    }
+
+    /* Tombol interaksi */
+    .btn-primary {
+      background: linear-gradient(95deg, #06b6d4, #0891b2);
+      box-shadow: 0 8px 18px -6px rgba(6, 182, 212, 0.4);
+      transition: all 0.2s;
+    }
+    .btn-primary:hover {
+      transform: scale(1.02);
+      background: linear-gradient(95deg, #0891b2, #06b6d4);
+      box-shadow: 0 10px 22px -5px #06b6d4;
+    }
+    .btn-outline {
+      border: 1.5px solid #06b6d4;
+      transition: all 0.2s;
+    }
+    .btn-outline:hover {
+      background: #06b6d4;
+      color: #0f172a;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px -8px #06b6d4;
+    }
+
+    /* Scroll bar custom */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0f172a;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #06b6d4;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== NAVBAR MODERN + HAMBURGER MENU ==================== -->
+  <nav class="fixed w-full z-50 navbar-blur transition-all duration-300">
+    <div class="max-w-7xl mx-auto flex justify-between items-center p-4 md:px-8">
+      <!-- Logo dengan ikon & efek hover -->
+      <a href="#home" class="flex items-center gap-2 group">
+        <i class="fa-solid fa-network-wired text-3xl text-cyan-400 group-hover:scale-110 transition-transform duration-300"></i>
+        <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight bg-gradient-to-r from-cyan-300 to-cyan-500 bg-clip-text text-transparent">
+          TJKT
+        </h1>
+      </a>
+
+      <!-- Desktop Menu full link modern -->
+      <ul class="hidden md:flex gap-8 text-base font-medium">
+        <li><a href="#home" class="relative after:absolute after:bottom-[-6px] after:left-0 after:w-0 after:h-[2px] after:bg-cyan-400 hover:after:w-full after:transition-all after:duration-300 hover:text-cyan-300 transition">Home</a></li>
+        <li><a href="#profil" class="relative after:absolute after:bottom-[-6px] after:left-0 after:w-0 after:h-[2px] after:bg-cyan-400 hover:after:w-full after:transition-all after:duration-300 hover:text-cyan-300 transition">Profil</a></li>
+        <li><a href="#prestasi" class="relative after:absolute after:bottom-[-6px] after:left-0 after:w-0 after:h-[2px] after:bg-cyan-400 hover:after:w-full after:transition-all after:duration-300 hover:text-cyan-300 transition">Prestasi</a></li>
+        <li><a href="#galeri" class="relative after:absolute after:bottom-[-6px] after:left-0 after:w-0 after:h-[2px] after:bg-cyan-400 hover:after:w-full after:transition-all after:duration-300 hover:text-cyan-300 transition">Galeri</a></li>
+        <li><a href="#faq" class="relative after:absolute after:bottom-[-6px] after:left-0 after:w-0 after:h-[2px] after:bg-cyan-400 hover:after:w-full after:transition-all after:duration-300 hover:text-cyan-300 transition">FAQ</a></li>
+      </ul>
+
+      <!-- Hamburger Button (Mobile) -->
+      <button id="menuBtn" class="md:hidden text-3xl text-cyan-300 focus:outline-none hover:rotate-90 transition-transform duration-200">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+
+    <!-- ==================== SIDEBAR / SIDE MENU (Mobile Responsive) ==================== -->
+    <div id="sidebar" class="sidebar fixed top-0 right-[-100%] w-72 h-full bg-slate-900/95 backdrop-blur-xl border-l border-cyan-500/30 shadow-2xl p-6 flex flex-col z-50">
+      <div class="flex justify-end">
+        <button id="closeBtn" class="text-3xl text-cyan-400 hover:text-white transition">
+          <i class="fas fa-times-circle"></i>
+        </button>
+      </div>
+      <div class="mt-8 flex flex-col gap-7 text-xl font-semibold">
+        <a href="#home" class="sidebar-link flex items-center gap-3 px-4 py-2 rounded-xl hover:bg-cyan-500/20 hover:text-cyan-300 transition-all"><i class="fa-solid fa-house w-6"></i> Home</a>
+        <a href="#profil" class="sidebar-link flex items-center gap-3 px-4 py-2 rounded-xl hover:bg-cyan-500/20 hover:text-cyan-300 transition-all"><i class="fa-solid fa-info-circle w-6"></i> Profil</a>
+        <a href="#prestasi" class="sidebar-link flex items-center gap-3 px-4 py-2 rounded-xl hover:bg-cyan-500/20 hover:text-cyan-300 transition-all"><i class="fa-solid fa-trophy w-6"></i> Prestasi</a>
+        <a href="#galeri" class="sidebar-link flex items-center gap-3 px-4 py-2 rounded-xl hover:bg-cyan-500/20 hover:text-cyan-300 transition-all"><i class="fa-solid fa-images w-6"></i> Galeri</a>
+        <a href="#faq" class="sidebar-link flex items-center gap-3 px-4 py-2 rounded-xl hover:bg-cyan-500/20 hover:text-cyan-300 transition-all"><i class="fa-solid fa-question-circle w-6"></i> FAQ</a>
+        <a href="#kontak" class="sidebar-link flex items-center gap-3 px-4 py-2 rounded-xl hover:bg-cyan-500/20 hover:text-cyan-300 transition-all"><i class="fa-solid fa-envelope w-6"></i> Kontak</a>
+      </div>
+      <div class="mt-auto pt-10 text-center text-sm text-gray-400">
+        <i class="fa-regular fa-copyright"></i> TJKT Modern
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <section id="home" class="hero-bg min-h-screen flex items-center justify-center text-center px-6">
+    <div data-aos="zoom-in-up" data-aos-duration="1000">
+      <span class="inline-block px-4 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-sm font-semibold backdrop-blur-sm mb-4">#FutureReady</span>
+      <h1 class="text-5xl md:text-7xl font-extrabold bg-gradient-to-r from-cyan-300 via-cyan-400 to-cyan-500 bg-clip-text text-transparent drop-shadow-2xl mb-6">
+        TJKT SMK MODERN
+      </h1>
+      <div class="text-xl md:text-2xl font-medium text-white/90 mb-8 flex justify-center">
+        <span class="typing">Generasi Ahli Jaringan Masa Depan</span>
+      </div>
+      <div class="flex justify-center gap-5 flex-wrap">
+        <a href="#profil" class="btn-primary px-7 py-3 rounded-xl font-semibold text-white shadow-lg transition">Jelajahi <i class="fa-solid fa-arrow-right-long ml-2"></i></a>
+        <a href="#kontak" class="btn-outline px-7 py-3 rounded-xl font-semibold text-cyan-300 hover:text-slate-900 transition">Hubungi Kami</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROFIL JURUSAN (Card Hover effect) ==================== -->
+  <section id="profil" class="py-24 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-14" data-aos="fade-up">
+        <h2 class="text-4xl md:text-5xl font-bold text-cyan-400 inline-block border-b-4 border-cyan-500 pb-2">Profil Jurusan</h2>
+        <p class="text-gray-300 mt-5 max-w-2xl mx-auto">Spesialisasi unggulan di dunia jaringan komputer, server, dan infrastruktur telekomunikasi modern.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Card 1 -->
+        <div class="glass-card p-7 rounded-2xl hover-glow" data-aos="fade-up" data-aos-delay="0">
+          <div class="bg-cyan-500/10 w-16 h-16 rounded-2xl flex items-center justify-center mb-5">
+            <i class="fas fa-network-wired text-4xl text-cyan-400"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-3">Networking Expert</h3>
+          <p class="text-gray-300">Routing, switching, konfigurasi perangkat Cisco & MikroTik, hingga keamanan jaringan.</p>
+        </div>
+        <!-- Card 2 -->
+        <div class="glass-card p-7 rounded-2xl hover-glow" data-aos="fade-up" data-aos-delay="100">
+          <div class="bg-cyan-500/10 w-16 h-16 rounded-2xl flex items-center justify-center mb-5">
+            <i class="fas fa-server text-4xl text-cyan-400"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-3">Server & Cloud</h3>
+          <p class="text-gray-300">Linux server, virtualisasi, cloud computing (AWS/GCP), serta manajemen database.</p>
+        </div>
+        <!-- Card 3 -->
+        <div class="glass-card p-7 rounded-2xl hover-glow" data-aos="fade-up" data-aos-delay="200">
+          <div class="bg-cyan-500/10 w-16 h-16 rounded-2xl flex items-center justify-center mb-5">
+            <i class="fas fa-wifi text-4xl text-cyan-400"></i>
+          </div>
+          <h3 class="text-2xl font-bold mb-3">Fiber Optic</h3>
+          <p class="text-gray-300">Instalasi, splicing, maintenance jaringan fiber optik standar industri.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PRESTASI (Counter Style Modern) ==================== -->
+  <section id="prestasi" class="py-24 px-6 bg-gradient-to-b from-slate-900 to-slate-950">
+    <div class="max-w-6xl mx-auto">
+      <div data-aos="fade-up" class="text-center mb-14">
+        <h2 class="text-4xl md:text-5xl font-bold text-cyan-400">🏆 Prestasi Gemilang</h2>
+        <p class="text-gray-400 mt-3">Komitmen kami dalam mencetak juara dan insinyur jaringan masa depan.</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-8 text-center">
+        <div class="glass-card p-8 rounded-2xl hover-glow" data-aos="flip-left">
+          <i class="fa-solid fa-medal text-5xl text-cyan-400 mb-4"></i>
+          <h3 class="text-6xl font-extrabold text-cyan-300 mb-2">1</h3>
+          <p class="text-lg font-medium">Juara 1 LKS Networking (Provinsi)</p>
+        </div>
+        <div class="glass-card p-8 rounded-2xl hover-glow" data-aos="flip-left" data-aos-delay="100">
+          <i class="fa-solid fa-certificate text-5xl text-cyan-400 mb-4"></i>
+          <h3 class="text-6xl font-extrabold text-cyan-300 mb-2">50+</h3>
+          <p class="text-lg font-medium">Sertifikasi Cisco & MikroTik</p>
+        </div>
+        <div class="glass-card p-8 rounded-2xl hover-glow" data-aos="flip-left" data-aos-delay="200">
+          <i class="fa-solid fa-laptop-code text-5xl text-cyan-400 mb-4"></i>
+          <h3 class="text-6xl font-extrabold text-cyan-300 mb-2">10+</h3>
+          <p class="text-lg font-medium">Juara Kompetisi IT Nasional</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== GALERI (Hover Effect Image & Animasi) ==================== -->
+  <section id="galeri" class="py-24 px-6">
+    <div class="max-w-6xl mx-auto">
+      <div data-aos="fade-right" class="text-center mb-14">
+        <h2 class="text-4xl md:text-5xl font-bold text-cyan-400">📸 Galeri Lab & Kegiatan</h2>
+        <p class="text-gray-400 mt-2">Fasilitas modern dan praktik langsung</p>
+      </div>
+      <div class="grid md:grid-cols-3 gap-7">
+        <div class="overflow-hidden rounded-2xl shadow-2xl" data-aos="zoom-in">
+          <img src="https://images.unsplash.com/photo-1517430816045-df4b7de11d1d?q=80&w=2070&auto=format&fit=crop" 
+               class="w-full h-64 object-cover transition duration-500 hover-scale-img cursor-pointer" 
+               alt="Lab Networking">
+        </div>
+        <div class="overflow-hidden rounded-2xl shadow-2xl" data-aos="zoom-in" data-aos-delay="100">
+          <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=2072&auto=format&fit=crop" 
+               class="w-full h-64 object-cover transition duration-500 hover-scale-img cursor-pointer" 
+               alt="Praktik Server">
+        </div>
+        <div class="overflow-hidden rounded-2xl shadow-2xl" data-aos="zoom-in" data-aos-delay="200">
+          <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=2070&auto=format&fit=crop" 
+               class="w-full h-64 object-cover transition duration-500 hover-scale-img cursor-pointer" 
+               alt="Fiber Optic Training">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FAQ (Accordion Modern) ==================== -->
+  <section id="faq" class="py-24 px-6 bg-slate-900/40">
+    <div class="max-w-4xl mx-auto">
+      <div class="text-center mb-12" data-aos="fade-up">
+        <h2 class="text-4xl md:text-5xl font-bold text-cyan-400">❓ Pertanyaan Umum</h2>
+        <p class="text-gray-400">Informasi seputar jurusan TJKT</p>
+      </div>
+      <div class="space-y-5">
+        <div class="glass-card rounded-xl p-5 faq-item transition-all" data-aos="fade-up">
+          <button class="faq-btn w-full text-left flex justify-between items-center text-lg font-semibold text-white">
+            <span><i class="fa-regular fa-circle-question text-cyan-400 mr-3"></i>Apa itu TJKT?</span>
+            <i class="fas fa-chevron-down text-cyan-400 transition-transform duration-300"></i>
+          </button>
+          <p class="faq-text hidden mt-4 text-gray-300 leading-relaxed border-t border-cyan-500/20 pt-3">TJKT adalah singkatan dari Teknik Jaringan Komputer dan Telekomunikasi, fokus mempelajari instalasi, konfigurasi, maintenance jaringan komputer, server, hingga telekomunikasi modern seperti fiber optic.</p>
+        </div>
+        <div class="glass-card rounded-xl p-5 faq-item transition-all" data-aos="fade-up" data-aos-delay="100">
+          <button class="faq-btn w-full text-left flex justify-between items-center text-lg font-semibold text-white">
+            <span><i class="fa-regular fa-circle-question text-cyan-400 mr-3"></i>Prospek kerja lulusan TJKT?</span>
+            <i class="fas fa-chevron-down text-cyan-400 transition-transform duration-300"></i>
+          </button>
+          <p class="faq-text hidden mt-4 text-gray-300 leading-relaxed border-t border-cyan-500/20 pt-3">Network Engineer, IT Support Specialist, Server Administrator, Cloud Technician, Network Security Analyst, teknisi fiber optic, dan wirausaha di bidang IT networking.</p>
+        </div>
+        <div class="glass-card rounded-xl p-5 faq-item transition-all" data-aos="fade-up" data-aos-delay="200">
+          <button class="faq-btn w-full text-left flex justify-between items-center text-lg font-semibold text-white">
+            <span><i class="fa-regular fa-circle-question text-cyan-400 mr-3"></i>Apakah ada sertifikasi dari industri?</span>
+            <i class="fas fa-chevron-down text-cyan-400 transition-transform duration-300"></i>
+          </button>
+          <p class="faq-text hidden mt-4 text-gray-300 leading-relaxed border-t border-cyan-500/20 pt-3">Ya! Kami bekerjasama dengan Cisco, MikroTik, dan BNSP. Siswa berkesempatan mendapatkan sertifikasi internasional dan kompetensi nasional.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== KONTAK ==================== -->
+  <section id="kontak" class="py-20 px-6">
+    <div class="max-w-5xl mx-auto text-center">
+      <div data-aos="flip-up">
+        <h2 class="text-4xl font-bold text-cyan-400 mb-6">📢 Hubungi Kami</h2>
+        <div class="glass p-8 rounded-2xl inline-block w-full md:w-auto backdrop-blur-md">
+          <p class="mb-3 flex justify-center gap-3 items-center"><i class="fa-regular fa-envelope text-cyan-400 text-xl"></i> Email: tjkt@smk.sch.id</p>
+          <p class="mb-5 flex justify-center gap-3 items-center"><i class="fa-brands fa-whatsapp text-green-400 text-xl"></i> WhatsApp: 0812-3456-7890</p>
+          <div class="flex justify-center gap-8 text-4xl">
+            <a href="#" class="text-gray-300 hover:text-cyan-400 transition-all duration-300 hover:scale-125"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="text-gray-300 hover:text-cyan-400 transition-all duration-300 hover:scale-125"><i class="fab fa-youtube"></i></a>
+            <a href="#" class="text-gray-300 hover:text-cyan-400 transition-all duration-300 hover:scale-125"><i class="fab fa-facebook"></i></a>
+            <a href="#" class="text-gray-300 hover:text-cyan-400 transition-all duration-300 hover:scale-125"><i class="fab fa-tiktok"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER MODERN (dengan efek dan tautan) ==================== -->
+  <footer class="footer-modern text-white pt-12 pb-6">
+    <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-3 gap-8 border-b border-cyan-500/30 pb-8">
+      <div>
+        <div class="flex items-center gap-2 mb-4">
+          <i class="fa-solid fa-network-wired text-2xl text-cyan-400"></i>
+          <h3 class="text-2xl font-bold bg-gradient-to-r from-cyan-300 to-cyan-400 bg-clip-text text-transparent">TJKT SMK MODERN</h3>
+        </div>
+        <p class="text-gray-400 text-sm">Mencetak generasi teknisi jaringan handal dengan kompetensi global dan skill masa depan.</p>
+        <div class="flex gap-4 mt-5">
+          <i class="fab fa-github text-gray-400 hover:text-cyan-400 cursor-pointer transition"></i>
+          <i class="fab fa-linkedin text-gray-400 hover:text-cyan-400 cursor-pointer transition"></i>
+        </div>
+      </div>
+      <div>
+        <h4 class="text-lg font-semibold mb-3 text-cyan-300">Link Cepat</h4>
+        <ul class="space-y-2 text-gray-300">
+          <li><a href="#home" class="hover:text-cyan-400 transition flex gap-2"><i class="fa-regular fa-circle-right text-cyan-400"></i> Beranda</a></li>
+          <li><a href="#profil" class="hover:text-cyan-400 transition flex gap-2"><i class="fa-regular fa-circle-right text-cyan-400"></i> Profil Jurusan</a></li>
+          <li><a href="#prestasi" class="hover:text-cyan-400 transition flex gap-2"><i class="fa-regular fa-circle-right text-cyan-400"></i> Prestasi</a></li>
+          <li><a href="#galeri" class="hover:text-cyan-400 transition flex gap-2"><i class="fa-regular fa-circle-right text-cyan-400"></i> Galeri</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-lg font-semibold mb-3 text-cyan-300">Hubungi Kami</h4>
+        <p class="flex gap-3 items-center text-gray-300 text-sm"><i class="fa-solid fa-location-dot text-cyan-400"></i> Jl. Teknologi No. 88, Cyber City</p>
+        <p class="flex gap-3 items-center text-gray-300 text-sm mt-2"><i class="fa-regular fa-clock text-cyan-400"></i> Senin - Jumat: 07.30 - 15.30</p>
+        <p class="flex gap-3 items-center text-gray-300 text-sm mt-2"><i class="fa-solid fa-phone-volume text-cyan-400"></i> +62 812 3456 7890</p>
+      </div>
+    </div>
+    <div class="text-center text-gray-400 text-sm pt-6">
+      <p>© 2026 TJKT SMK MODERN | All Rights Reserved | Designed with <i class="fa-solid fa-heart text-cyan-400"></i> for Future Engineers</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script>
+    // Inisialisasi AOS animasi dengan pengaturan modern
+    AOS.init({
+      duration: 800,
+      once: true,
+      offset: 50,
+    });
+
+    // Sidebar & Hamburger Menu Responsive
+    const menuBtn = document.getElementById('menuBtn');
+    const closeBtn = document.getElementById('closeBtn');
+    const sidebar = document.getElementById('sidebar');
+
+    if (menuBtn) {
+      menuBtn.addEventListener('click', () => {
+        sidebar.style.right = '0';
+        document.body.style.overflow = 'hidden'; // disable scroll ketika sidebar terbuka
+      });
+    }
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', () => {
+        sidebar.style.right = '-100%';
+        document.body.style.overflow = '';
+      });
+    }
+
+    // Tutup sidebar ketika mengklik link di sidebar (opsi user friendly)
+    const sidebarLinks = document.querySelectorAll('.sidebar-link');
+    sidebarLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        sidebar.style.right = '-100%';
+        document.body.style.overflow = '';
+      });
+    });
+
+    // ========== FAQ Accordion dengan animasi ikon ==========
+    const faqBtns = document.querySelectorAll('.faq-btn');
+    faqBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const text = btn.nextElementSibling;
+        const icon = btn.querySelector('.fa-chevron-down');
+        // Toggle hidden class pada jawaban
+        text.classList.toggle('hidden');
+        // Rotasi ikon chevron
+        if (text.classList.contains('hidden')) {
+          icon.style.transform = 'rotate(0deg)';
+        } else {
+          icon.style.transform = 'rotate(180deg)';
+        }
+      });
+    });
+
+    // Prevent body scroll ketika klik close/sidebar hilang
+    window.addEventListener('click', (e) => {
+      if (sidebar.style.right === '0px' && !sidebar.contains(e.target) && !menuBtn.contains(e.target)) {
+        sidebar.style.right = '-100%';
+        document.body.style.overflow = '';
+      }
+    });
+  </script>
+</body>
+</html>
